@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galletas Doña Mary</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="encabezado">
+    <h1>GALLETAS DOÑA MARY</h1>
+    <p>Administración de galletas caseras</p>
+</header>
+
+<nav class="navegacion">
+    <button data-seccion="inicio">INICIO</button>
+    <button data-seccion="ingredientes">INGREDIENTES</button>
+    <button data-seccion="pedidos">PEDIDOS</button>
+    <button data-seccion="produccion">PRODUCCION</button>
+    <button data-seccion="ganancias">GANANCIAS</button>
+    <button data-seccion="historial">HISTORIAL</button>
+    <button data-seccion="reportes">REPORTES</button>
+</nav>
+
+<main class="contenedor">
+
+    <!-- INICIO -->
+    <section id="inicio" class="seccion activa">
+        <h2>PANEL PRINCIPAL</h2>
+        <p>Bienvenido a Galletas Doña Mary.</p>
+
+        <div class="resumen">
+            <div class="tarjeta">
+                <h3>GASTOS REGISTRADOS</h3>
+                <p id="resumenGastos">$0</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>VENTAS REALIZADAS</h3>
+                <p id="resumenVentas">$0</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>GANANCIA</h3>
+                <p id="resumenGanancia">$0</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>GALLETAS PRODUCIDAS</h3>
+                <p id="resumenProduccion">0</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INGREDIENTES -->
+    <section id="ingredientes" class="seccion">
+        <h2>REGISTRO DE INGREDIENTES</h2>
+
+        <form id="formIngrediente">
+            <label>Nombre del ingrediente</label>
+            <input id="nombreIngrediente" type="text" required>
+
+            <label>Cantidad comprada</label>
+            <input id="cantidadIngrediente" type="number"
+                min="0.01" step="any" required>
+
+            <label>Unidad (kg, gramos, unidades, litros, libras...)</label>
+            <input id="unidadIngrediente" type="text" required>
+
+            <label>Costo total de la compra ($)</label>
+            <input id="precioIngrediente" type="text"
+                inputmode="numeric" placeholder="Ejemplo: 24.300" required>
+
+            <button type="submit">GUARDAR INGREDIENTE</button>
+        </form>
+
+        <h3>INGREDIENTES REGISTRADOS</h3>
+
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                    <tr>
+                        <th>INGREDIENTE</th>
+                        <th>CANTIDAD</th>
+                        <th>UNIDAD</th>
+                        <th>COSTO</th>
+                        <th>ACCION</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaIngredientes"></tbody>
+            </table>
+        </div>
+
+        <h3 class="total">
+            TOTAL GASTADO EN INGREDIENTES:
+            <span id="totalIngredientes">$0</span>
+        </h3>
+    </section>
+
+    <!-- PEDIDOS -->
+    <section id="pedidos" class="seccion">
+        <h2>REGISTRO DE PEDIDOS</h2>
+
+        <form id="formPedido">
+            <label>Nombre del cliente</label>
+            <input id="nombreCliente" type="text" required>
+
+            <label>Cantidad de galletas</label>
+            <input id="cantidadGalletas" type="number"
+                min="1" step="1" required>
+
+            <label>Precio por unidad ($)</label>
+            <input id="precioUnidad" type="text"
+                inputmode="numeric" placeholder="Ejemplo: 600" required>
+
+            <button type="submit">GUARDAR PEDIDO</button>
+        </form>
+
+        <h3>PEDIDOS REGISTRADOS</h3>
+
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                    <tr>
+                        <th>FECHA</th>
+                        <th>CLIENTE</th>
+                        <th>CANTIDAD</th>
+                        <th>PRECIO UNIDAD</th>
+                        <th>TOTAL</th>
+                        <th>ESTADO</th>
+                        <th>ACCION</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaPedidos"></tbody>
+            </table>
+        </div>
+
+        <h3 class="total">
+            TOTAL DE PEDIDOS:
+            <span id="totalPedidos">$0</span>
+        </h3>
+    </section>
+
+    <!-- PRODUCCIÓN -->
+    <section id="produccion" class="seccion">
+        <h2>CONTROL DE PRODUCCION</h2>
+
+        <form id="formProduccion">
+            <label>Cantidad de galletas fabricadas</label>
+            <input id="cantidadProduccion" type="number"
+                min="1" step="1" required>
+
+            <button type="submit">REGISTRAR PRODUCCION</button>
+        </form>
+
+        <div class="resumen">
+            <div class="tarjeta">
+                <h3>TOTAL PRODUCIDO</h3>
+                <p id="totalProducido">0 galletas</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>GALLETAS VENDIDAS</h3>
+                <p id="totalVendido">0 galletas</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>GALLETAS DISPONIBLES</h3>
+                <p id="totalDisponible">0 galletas</p>
+            </div>
+        </div>
+
+        <h3>HISTORIAL DE PRODUCCION</h3>
+
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                    <tr>
+                        <th>FECHA</th>
+                        <th>CANTIDAD FABRICADA</th>
+                        <th>ACCION</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaProduccion"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- GANANCIAS -->
+    <section id="ganancias" class="seccion">
+        <h2>RESUMEN DE GANANCIAS</h2>
+
+        <div class="resumen">
+            <div class="tarjeta">
+                <h3>TOTAL DE INGREDIENTES</h3>
+                <p id="gananciaGastos">$0</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>VENTAS COMPLETADAS</h3>
+                <p id="gananciaVentas">$0</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>GANANCIA O RESULTADO</h3>
+                <p id="gananciaFinal">$0</p>
+            </div>
+        </div>
+
+        <p class="nota">
+            El resultado se calcula restando las compras de
+            ingredientes a las ventas completadas. 
+        </p>
+    </section>
+
+    <!-- HISTORIAL -->
+    <section id="historial" class="seccion">
+        <h2>HISTORIAL DE PEDIDO</h2>
+
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                    <tr>
+                        <th>FECHA</th>
+                        <th>CLIENTE</th>
+                        <th>GALLETAS</th>
+                        <th>TOTAL</th>
+                        <th>ESTADO</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaHistorial"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- REPORTES -->
+    <section id="reportes" class="seccion">
+        <h2>REPORTES DE LA MICROEMPRESA</h2>
+
+        <div class="resumen">
+            <div class="tarjeta">
+                <h3>TOTAL DE PEDIDOS</h3>
+                <p id="reportePedidos">0</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>TOTAL DE GALLETAS VENDIDAS</h3>
+                <p id="reporteGalletas">0</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>INGRESOS POR VENTAS COMPLETADAS</h3>
+                <p id="reporteIngresos">$0</p>
+            </div>
+
+            <div class="tarjeta">
+                <h3>RESULTADO ECONOMICO</h3>
+                <p id="reporteGanancia">$0</p>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Galletas Doña Mary © 2026</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

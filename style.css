@@ -1,0 +1,310 @@
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f3eb;
+    color: #493526;
+    line-height: 1.6;
+}
+
+/* ENCABEZADO */
+
+.encabezado {
+    background-color: #75523c;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.encabezado h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+/* NAVEGACIÓN */
+
+.navegacion {
+    background-color: #eadbc8;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.navegacion button {
+    background-color: #75523c;
+    padding: 10px 16px;
+}
+
+.navegacion button:hover {
+    background-color: #60412e;
+}
+
+/* CONTENEDOR */
+
+.contenedor {
+    width: 92%;
+    max-width: 1200px;
+    margin: 35px auto;
+    min-height: 450px;
+}
+
+/* SECCIONES */
+
+.seccion {
+    display: none;
+    margin-bottom: 35px;
+    padding: 25px;
+    background-color: #fffdf9;
+    border: 1px solid #e2d1bd;
+    border-radius: 14px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.seccion.activa {
+    display: block;
+}
+
+.seccion h2 {
+    color: #75523c;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #eadbc8;
+}
+
+.seccion h3 {
+    color: #75523c;
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+/* TARJETAS */
+
+.resumen {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.tarjeta {
+    background-color: #f8f0e6;
+    padding: 24px;
+    border-radius: 12px;
+    border: 1px solid #e2d1bd;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-3px);
+}
+
+.tarjeta h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+}
+
+.tarjeta p {
+    font-size: 22px;
+    font-weight: bold;
+    color: #60412e;
+    overflow-wrap: anywhere;
+}
+
+/* FORMULARIOS */
+
+form {
+    background-color: #f8f3eb;
+    padding: 25px;
+    border-radius: 12px;
+    margin: 20px 0 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+form label {
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbb69f;
+    border-radius: 7px;
+    background-color: white;
+    color: #493526;
+    font-size: 15px;
+}
+
+input:focus {
+    outline: none;
+    border-color: #8b6348;
+    box-shadow: 0 0 0 2px rgba(139,99,72,0.15);
+}
+
+/* BOTONES */
+
+button {
+    background-color: #8b6348;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: #60412e;
+}
+
+form button {
+    margin-top: 12px;
+    align-self: flex-start;
+}
+
+/* TABLAS */
+
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0 30px;
+    border-radius: 9px;
+}
+
+table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+thead {
+    background-color: #75523c;
+    color: white;
+}
+
+th, td {
+    padding: 13px 12px;
+    text-align: center;
+    border-bottom: 1px solid #eadbc8;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f8f3eb;
+}
+
+tbody tr:hover {
+    background-color: #f0e5d7;
+}
+
+td button {
+    margin: 3px;
+    white-space: nowrap;
+}
+
+/* TOTALES */
+
+.total {
+    background-color: #eadbc8;
+    padding: 18px;
+    border-radius: 9px;
+    margin-top: 25px;
+    line-height: 1.8;
+}
+
+.total span {
+    color: #60412e;
+}
+
+/* NOTAS */
+
+.nota {
+    background-color: #f8f0e6;
+    padding: 18px;
+    border-left: 4px solid #8b6348;
+    border-radius: 7px;
+    margin-top: 25px;
+}
+
+/* PIE DE PÁGINA */
+
+footer {
+    background-color: #75523c;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+    margin-top: 45px;
+}
+
+footer p {
+    margin: 5px 0;
+}
+
+/* ADAPTACIÓN PARA CELULARES */
+
+@media (max-width: 600px) {
+
+    .encabezado {
+        padding: 23px 10px;
+    }
+
+    .encabezado h1 {
+        font-size: 23px;
+    }
+
+    .contenedor {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .seccion {
+        padding: 17px;
+    }
+
+    .seccion h2 {
+        font-size: 20px;
+    }
+
+    .navegacion {
+        gap: 7px;
+        padding: 12px 8px;
+    }
+
+    .navegacion button {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+
+    .resumen {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .tarjeta {
+        padding: 19px;
+    }
+
+    form {
+        padding: 18px;
+    }
+
+    form button {
+        width: 100%;
+    }
+
+    .total {
+        font-size: 16px;
+    }
+}
